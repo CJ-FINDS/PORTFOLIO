@@ -36,10 +36,11 @@
       position: sticky; top: 0; z-index: 20;
     }
     .brand {
-      width: 34px; height: 34px; border: 1px solid #68717d; border-radius: 50%;
-      display: grid; place-items: center; color: white; font-weight: 800; font-size: 17px;
-      background: linear-gradient(145deg,#30363d,#111820);
+      width: 36px; height: 36px; border: 1px solid #555555; border-radius: 50%;
+      display: grid; place-items: center; padding: 0;
+      background: #ffffff; overflow: hidden; flex: 0 0 36px;
     }
+    .brand svg { width: 100%; height: 100%; display: block; }
     .search {
       width: min(310px, 28vw); border: 1px solid var(--border); border-radius: 7px;
       background: #0d1117; color: var(--muted); padding: 7px 11px;
@@ -49,18 +50,18 @@
     .top-links { display: flex; align-items: center; gap: 19px; color: var(--text); font-weight: 600; }
     .top-links a { color: var(--text); }
     .top-right { margin-left: auto; display: flex; align-items: center; gap: 14px; color: var(--muted); }
-    .mini-avatar { width: 29px; height: 29px; border-radius: 50%; background: #263b59; display: grid; place-items: center; color: #dbeafe; font-weight: 700; }
+    .mini-avatar { width: 29px; height: 29px; border-radius: 50%; background: #ffffff; border: 1px solid #ffffff; padding: 0; display: grid; place-items: center; overflow: hidden; }\n    .mini-avatar svg { width: 100%; height: 100%; display: block; }
     .mobile-menu { display: none; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 6px; padding: 6px 9px; }
     .page { max-width: 1240px; margin: 0 auto; padding: 28px 28px 60px; }
     .profile-grid { display: grid; grid-template-columns: 285px minmax(0,1fr); gap: 34px; }
     .profile { min-width: 0; }
     .avatar {
-      width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--border);
-      background: radial-gradient(circle at 35% 25%, #435a7b, #1d2a3a 55%, #101820);
-      display: grid; place-items: center; color: #dce8f7; font-size: clamp(58px,8vw,90px);
-      font-weight: 300; overflow: hidden; box-shadow: var(--shadow);
+      width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #555555;
+      background: #ffffff;
+      display: grid; place-items: center; overflow: hidden; box-shadow: var(--shadow);
+      padding: 0;
     }
-    .avatar span { border: 2px solid rgba(255,255,255,.25); width: 58%; height: 58%; border-radius: 50%; display:grid; place-items:center; }
+    .avatar svg { width: 100%; height: 100%; display: block; }
     .name { font-size: 25px; line-height: 1.25; margin: 16px 0 0; }
     .handle { color: var(--muted); font-size: 19px; font-weight: 300; }
     .bio { margin: 17px 0; font-size: 15px; }
@@ -183,7 +184,24 @@
 <body>
   <header class="topbar">
     <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <a class="brand" href="#overview" aria-label="Home">Y</a>
+    <a class="brand" href="#overview" aria-label="Home - fox mascot"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path d="M66 61
+           C82 52 91 57 94 68
+           C96 77 88 84 79 80
+           C86 78 88 73 84 69
+           C80 65 74 68 69 75Z"
+        fill="#000000"/>
+  <path d="M12 100
+           C13 82 18 70 29 64
+           C21 57 16 46 15 31
+           L12 8 L34 20
+           C39 17 45 15 50 15
+           C56 15 62 17 67 20
+           L89 8 L85 32
+           C84 46 79 57 71 64
+           C83 70 89 82 90 100Z"
+        fill="#000000"/>
+</svg></a>
     <div class="search"><span>⌕</span><span>Search or jump to...</span><kbd>/</kbd></div>
     <nav class="top-links" id="topLinks">
       <a href="#projects" data-tab-link="projects">Projects</a>
@@ -194,7 +212,24 @@
       <span title="Notifications">♧</span>
       <span title="Create">＋</span>
       <a class="top-contact" href="#contact">Get in touch</a>
-      <div class="mini-avatar">Y</div>
+      <div class="mini-avatar" aria-label="Fox mascot"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path d="M66 61
+           C82 52 91 57 94 68
+           C96 77 88 84 79 80
+           C86 78 88 73 84 69
+           C80 65 74 68 69 75Z"
+        fill="#000000"/>
+  <path d="M12 100
+           C13 82 18 70 29 64
+           C21 57 16 46 15 31
+           L12 8 L34 20
+           C39 17 45 15 50 15
+           C56 15 62 17 67 20
+           L89 8 L85 32
+           C84 46 79 57 71 64
+           C83 70 89 82 90 100Z"
+        fill="#000000"/>
+</svg></div>
     </div>
   </header>
 
@@ -202,18 +237,35 @@
     <div class="profile-grid">
       <aside class="profile">
         <div class="profile-top">
-          <div class="avatar" aria-label="Profile avatar placeholder"><span>Y</span></div>
+          <div class="avatar" aria-label="Fox mascot profile avatar"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path d="M66 61
+           C82 52 91 57 94 68
+           C96 77 88 84 79 80
+           C86 78 88 73 84 69
+           C80 65 74 68 69 75Z"
+        fill="#000000"/>
+  <path d="M12 100
+           C13 82 18 70 29 64
+           C21 57 16 46 15 31
+           L12 8 L34 20
+           C39 17 45 15 50 15
+           C56 15 62 17 67 20
+           L89 8 L85 32
+           C84 46 79 57 71 64
+           C83 70 89 82 90 100Z"
+        fill="#000000"/>
+</svg></div>
           <div>
-            <h1 class="name">Your Name</h1>
-            <div class="handle">your-username</div>
+            <h1 class="name">Christian</h1>
+            <div class="handle">username: cj-finds</div>
           </div>
         </div>
         <p class="bio">Aspiring Web Developer · Building things for the web, one project at a time.</p>
-        <button class="edit-btn" id="editProfile">Edit profile</button>
+        <button class="edit-btn" id="editProfile">Check Profile</button>
         <div class="followers"><strong>12</strong> followers · <strong>8</strong> following <span class="muted">·</span> <strong>3</strong> projects</div>
         <div class="profile-details">
           <div>▣ <span>Philippines</span></div>
-          <div>◉ <a href="https://github.com/" target="_blank" rel="noopener">github.com/your-username</a></div>
+          <div>◉ <a href="https://github.com/" target="_blank" rel="noopener">github.com/cj-finds</a></div>
           <div>✉ <a href="mailto:hello@example.com">hello@example.com</a></div>
           <div>🔗 <a href="#contact">Available for opportunities</a></div>
         </div>
@@ -239,7 +291,7 @@
           <article class="readme">
             <div class="readme-top"><span>▤</span><strong>README.md</strong><span class="muted">·</span><span class="muted">About me</span></div>
             <div class="readme-body">
-              <h1>Hey there! I'm Your Name 👋</h1>
+              <h1>Hey there! I'm Christian!</h1>
               <p>I'm an aspiring web developer from the Philippines who enjoys turning ideas into useful, interactive web experiences.</p>
               <p>I'm currently focused on strengthening my front-end development skills, learning by building real projects, and improving a little with every line of code.</p>
               <h2>🚀 What I'm working on</h2>
@@ -306,7 +358,7 @@
           <div class="contact-box">
             <h2>Have a project in mind?</h2>
             <p class="muted">I'd be happy to hear about opportunities, collaborations, or interesting ideas.</p>
-            <label for="contactName">Your name</label><input id="contactName" placeholder="Jane Developer">
+            <label for="contactName">Christian</label><input id="contactName" placeholder="Jane Developer">
             <label for="contactEmail">Your email</label><input id="contactEmail" type="email" placeholder="jane@example.com">
             <label for="contactMessage">Message</label><textarea id="contactMessage" rows="4" placeholder="Tell me a little about what you have in mind..."></textarea>
             <button class="primary-btn" id="sendMessage">Prepare email ↗</button>
